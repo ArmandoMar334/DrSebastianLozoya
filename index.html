@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sebastián Lozoya · Odontología Estética</title>
+  <meta name="description" content="Dr. Sebastián Lozoya, cirujano dentista. Odontología estética, implantes, ortodoncia invisible y blanqueamiento. Agenda tu cita." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Iconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4C5.8 20 5.3 18 5.3 16 5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.6 16 26.6zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3h-3v12.2a2.7 2.7 0 1 1-2.7-2.700c.3 0 .5 0 .8.1V9.5a5.8 5.8 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.2 1.300V7.300A4.3 4.3 0 0 1 16.6 3z"/></symbol>
+  </svg>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <span class="preloader__mark">SL</span>
+      <span class="preloader__line"></span>
+    </div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <a href="#inicio" class="logo">
+      <span class="logo__mark">SL</span>
+      <span class="logo__text">Dr. Sebastián Lozoya<small>Odontología Estética</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#clinica">Clínica</a>
+      <a href="#" data-wa target="_blank" rel="noopener" class="btn btn--small">Agendar cita</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span></button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg" data-parallax="0.25">
+      <img src="https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=2000&q=80" alt="Consultorio dental" />
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow">Cirujano Dentista · Ced. Prof. 0000000</p>
+      <h1 class="hero__title split" data-split>
+        El arte de crear sonrisas
+      </h1>
+      <p class="hero__rotator">
+        Especialista en <span class="rotator" id="rotator" data-words='["diseño de sonrisa","implantes dentales","ortodoncia invisible","carillas de porcelana","blanqueamiento"]'></span><span class="caret">|</span>
+      </p>
+      <div class="hero__actions">
+        <a href="#" data-wa class="btn btn--wa" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-wa" /></svg>Agenda por WhatsApp
+        </a>
+        <a href="#trabajos" class="btn btn--ghost">Ver casos</a>
+      </div>
+      <div class="quick">
+        <span class="quick__label">Sígueme</span>
+        <a href="#" data-wa target="_blank" rel="noopener" class="quick__btn" aria-label="WhatsApp"><svg class="icon"><use href="#i-wa" /></svg></a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="Instagram"><svg class="icon"><use href="#i-ig" /></svg></a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="Facebook"><svg class="icon"><use href="#i-fb" /></svg></a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="TikTok"><svg class="icon"><use href="#i-tt" /></svg></a>
+      </div>
+    </div>
+    <a href="#sobre-mi" class="scroll-cue"><span></span>Desliza</a>
+  </section>
+
+  <!-- About -->
+  <section class="about section" id="sobre-mi">
+    <div class="about__media reveal" data-reveal="left">
+      <div class="about__img">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1000&q=80" alt="Dr. Sebastián Lozoya" />
+      </div>
+      <div class="about__badge">
+        <strong><span data-count="12">0</span>+</strong>
+        <span>años de<br />experiencia</span>
+      </div>
+    </div>
+    <div class="about__text">
+      <p class="eyebrow reveal">Sobre mí</p>
+      <h2 class="title reveal">Odontología con precisión, <em>cuidado</em> y visión estética.</h2>
+      <p class="reveal">Soy el Dr. Sebastián Lozoya, cirujano dentista con más de una década dedicada a transformar sonrisas. Combino tecnología digital de última generación con un trato cercano para que cada paciente se sienta seguro desde la primera visita.</p>
+      <p class="reveal">Mi filosofía es simple: tratamientos honestos, resultados naturales y una experiencia sin dolor ni prisas.</p>
+      <ul class="about__list reveal">
+        <li>Egresado de la Facultad de Odontología</li>
+        <li>Especialidad en Rehabilitación Oral</li>
+        <li>Certificado en Diseño Digital de Sonrisa</li>
+        <li>Miembro del Colegio de Cirujanos Dentistas</li>
+      </ul>
+      <div class="signature reveal">Sebastián Lozoya</div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services section" id="servicios">
+    <div class="section__head">
+      <p class="eyebrow reveal">Servicios</p>
+      <h2 class="title reveal">Tratamientos a la medida <em>de tu sonrisa</em></h2>
+    </div>
+    <div class="services__grid">
+      <article class="service reveal">
+        <span class="service__num">01</span>
+        <h3>Diseño de Sonrisa</h3>
+        <p>Planeación digital para lograr una sonrisa armónica con tu rostro, antes de tocar un solo diente.</p>
+        <span class="service__more">Saber más →</span>
+      </article>
+      <article class="service reveal">
+        <span class="service__num">02</span>
+        <h3>Implantes Dentales</h3>
+        <p>Recupera piezas perdidas con implantes de titanio que se ven, se sienten y funcionan como dientes naturales.</p>
+        <span class="service__more">Saber más →</span>
+      </article>
+      <article class="service reveal">
+        <span class="service__num">03</span>
+        <h3>Carillas de Porcelana</h3>
+        <p>Láminas ultradelgadas que corrigen color, forma y tamaño con un acabado luminoso y duradero.</p>
+        <span class="service__more">Saber más →</span>
+      </article>
+      <article class="service reveal">
+        <span class="service__num">04</span>
+        <h3>Ortodoncia Invisible</h3>
+        <p>Alineadores transparentes y removibles para alinear tus dientes sin brackets visibles.</p>
+        <span class="service__more">Saber más →</span>
+      </article>
+      <article class="service reveal">
+        <span class="service__num">05</span>
+        <h3>Blanqueamiento</h3>
+        <p>Aclara varios tonos en una sola sesión con un protocolo seguro y sin sensibilidad.</p>
+        <span class="service__more">Saber más →</span>
+      </article>
+      <article class="service reveal">
+        <span class="service__num">06</span>
+        <h3>Odontología General</h3>
+        <p>Limpiezas, resinas, endodoncia y revisiones preventivas para mantener tu salud bucal.</p>
+        <span class="service__more">Saber más →</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Quote / Parallax -->
+  <section class="quote">
+    <div class="quote__bg" data-parallax="0.2">
+      <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=2000&q=80" alt="" />
+    </div>
+    <blockquote class="quote__text">
+      <p class="split" data-split>“Una sonrisa sana cambia la forma en que te ves, y también la forma en que el mundo te ve.”</p>
+    </blockquote>
+  </section>
+
+  <!-- Work / Gallery -->
+  <section class="work section" id="trabajos">
+    <div class="section__head">
+      <p class="eyebrow reveal">Mi trabajo</p>
+      <h2 class="title reveal">Casos que <em>hablan por sí solos</em></h2>
+    </div>
+
+    <!-- Before / After -->
+    <div class="ba reveal" id="ba">
+      <div class="ba__img ba__after">
+        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1600&q=80" alt="Después" />
+        <span class="ba__label ba__label--r">Después</span>
+      </div>
+      <div class="ba__img ba__before" id="baBefore">
+        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1600&q=80" alt="Antes" />
+        <span class="ba__label">Antes</span>
+      </div>
+      <div class="ba__handle" id="baHandle"><span>⟷</span></div>
+      <input type="range" min="0" max="100" value="50" class="ba__range" id="baRange" aria-label="Comparar antes y después" />
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter is-active" data-filter="all">Todos</button>
+      <button class="filter" data-filter="estetica">Estética</button>
+      <button class="filter" data-filter="implantes">Implantes</button>
+      <button class="filter" data-filter="ortodoncia">Ortodoncia</button>
+    </div>
+
+    <div class="gallery">
+      <figure class="gallery__item reveal" data-cat="implantes">
+        <img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=1200&q=80" alt="Implantes dentales" />
+        <figcaption><span>Implantes</span>Rehabilitación con implantes</figcaption>
+      </figure>
+      <figure class="gallery__item gallery__item--tall reveal" data-cat="ortodoncia">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1200&q=80" alt="Ortodoncia invisible" />
+        <figcaption><span>Ortodoncia</span>Alineadores invisibles</figcaption>
+      </figure>
+      <figure class="gallery__item reveal" data-cat="estetica">
+        <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=1200&q=80" alt="Revisión estética" />
+        <figcaption><span>Estética</span>Diagnóstico estético</figcaption>
+      </figure>
+      <figure class="gallery__item reveal" data-cat="implantes">
+        <img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=1200&q=80" alt="Planeación digital" />
+        <figcaption><span>Implantes</span>Planeación digital 3D</figcaption>
+      </figure>
+      <figure class="gallery__item gallery__item--wide reveal" data-cat="estetica">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1600&q=80" alt="Diseño de sonrisa" />
+        <figcaption><span>Estética</span>Diseño de sonrisa</figcaption>
+      </figure>
+      <figure class="gallery__item reveal" data-cat="ortodoncia">
+        <img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=1200&q=80" alt="Tratamiento" />
+        <figcaption><span>Ortodoncia</span>Seguimiento clínico</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Clinic -->
+  <section class="clinic section" id="clinica">
+    <div class="clinic__intro">
+      <p class="eyebrow reveal">La clínica</p>
+      <h2 class="title reveal">Un espacio pensado <em>para tu tranquilidad</em></h2>
+      <p class="reveal">Instalaciones modernas, esterilización certificada y equipo digital: radiografía de baja radiación, escáner intraoral y anestesia computarizada.</p>
+      <a href="#ubicacion" class="btn reveal">Visítanos</a>
+    </div>
+    <div class="clinic__slider" id="clinicSlider">
+      <div class="clinic__track">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=80" alt="Consultorio principal" />
+        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=1400&q=80" alt="Área de tratamiento" />
+        <img src="https://images.unsplash.com/photo-1629909613638-0e4a1fad8f81?w=1400&q=80" alt="Sala de atención" />
+        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1400&q=80" alt="Equipo dental" />
+      </div>
+      <div class="clinic__controls">
+        <button id="clinicPrev" aria-label="Anterior">←</button>
+        <span id="clinicCount">01 / 04</span>
+        <button id="clinicNext" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram -->
+  <section class="insta section" id="redes">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow reveal">Sígueme</p>
+        <h2 class="title reveal">@dr.sebastianlozoya</h2>
+      </div>
+      <div class="insta__links reveal">
+        <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener" class="social-pill">Facebook</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener" class="social-pill">TikTok</a>
+      </div>
+    </div>
+    <div class="insta__grid">
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=70" alt="" /></a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=70" alt="" /></a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=70" alt="" /></a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=600&q=70" alt="" /></a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=70" alt="" /></a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1612349316228-5942a9b489c2?w=600&q=70" alt="" /></a>
+    </div>
+  </section>
+
+  <div class="map" id="ubicacion">
+    <iframe title="Ubicación" loading="lazy" src="https://www.google.com/maps?q=Ciudad+de+Mexico&output=embed"></iframe>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__cta reveal">
+      <h2 class="footer__cta-title">¿Listo para tu <em>nueva sonrisa</em>?</h2>
+      <a href="#" data-wa target="_blank" rel="noopener" class="btn btn--light btn--wa"><svg class="icon"><use href="#i-wa" /></svg>Agenda tu valoración</a>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__brand reveal">
+        <a href="#inicio" class="logo">
+          <span class="logo__mark">SL</span>
+          <span class="logo__text">Dr. Sebastián Lozoya<small>Odontología Estética</small></span>
+        </a>
+        <p>Odontología estética y rehabilitación oral con tecnología digital y un trato cercano.</p>
+      </div>
+      <div class="footer__col reveal">
+        <h4>Navegación</h4>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#clinica">Clínica</a>
+      </div>
+      <div class="footer__col reveal">
+        <h4>Visítanos</h4>
+        <p>Av. Ejemplo 123, Col. Centro, Ciudad</p>
+        <p>Lun – Vie · 9:00 – 19:00<br />Sáb · 9:00 – 14:00</p>
+      </div>
+      <div class="footer__col reveal">
+        <h4>Sígueme</h4>
+        <div class="footer__social">
+          <a href="#" data-wa target="_blank" rel="noopener" class="quick__btn" aria-label="WhatsApp"><svg class="icon"><use href="#i-wa" /></svg></a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="Instagram"><svg class="icon"><use href="#i-ig" /></svg></a>
+          <a href="https://facebook.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="Facebook"><svg class="icon"><use href="#i-fb" /></svg></a>
+          <a href="https://tiktok.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="TikTok"><svg class="icon"><use href="#i-tt" /></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__big" id="footerBig" aria-hidden="true">Sebastián Lozoya</div>
+
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Dr. Sebastián Lozoya · Ced. Prof. 0000000</span>
+      <a href="#inicio" class="footer__top">Volver arriba <span>↑</span></a>
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="#" data-wa class="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-wa" /></svg></a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox"><button aria-label="Cerrar">×</button><img alt="" /></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
