@@ -57,15 +57,14 @@ function startRotator() {
   tick();
 }
 
-/* ---------- Header on scroll ---------- */
+/* ---------- Header on scroll (se actualiza en el ciclo único de scroll) ---------- */
 const header = document.getElementById("header");
 let lastY = 0;
-window.addEventListener("scroll", () => {
-  const y = window.scrollY;
+function updateHeader(y) {
   header.classList.toggle("is-scrolled", y > 60);
   header.classList.toggle("is-hidden", y > lastY && y > 500 && !nav.classList.contains("is-open"));
   lastY = y;
-}, { passive: true });
+}
 
 /* ---------- Mobile menu ---------- */
 const burger = document.getElementById("burger");
@@ -109,31 +108,44 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 
-/* ---------- Parallax ---------- */
-const parallax = document.querySelectorAll("[data-parallax]");
-const onParallax = () => {
-  parallax.forEach((el) => {
-    const r = el.parentElement.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    el.style.transform = `translate3d(0, ${-r.top * +el.dataset.parallax}px, 0)`;
+/* ---------- Parallax (posiciones guardadas: no mide la página en cada scroll) ---------- */
+const parallax = [...document.querySelectorAll("[data-parallax]")].map((el) => ({ el, speed: +el.dataset.parallax, top: 0, height: 0 }));
+function measureParallax() {
+  parallax.forEach((p) => {
+    const box = p.el.parentElement;
+    p.top = box.getBoundingClientRect().top + scrollY;
+    p.height = box.offsetHeight;
   });
-};
-window.addEventListener("scroll", onParallax, { passive: true });
-onParallax();
+}
+function updateParallax(y) {
+  parallax.forEach((p) => {
+    const top = p.top - y;
+    if (top + p.height < 0 || top > innerHeight) return; // fuera de pantalla: no hace nada
+    p.el.style.transform = `translate3d(0, ${(-top * p.speed).toFixed(1)}px, 0)`;
+  });
+}
 
-/* ---------- Custom cursor ---------- */
+/* ---------- Custom cursor (solo con ratón, y solo se anima mientras se mueve) ---------- */
 const cursor = document.getElementById("cursor");
-let cx = 0, cy = 0, tx = 0, ty = 0;
-window.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; });
-(function loop() {
-  cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
-  cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
-  requestAnimationFrame(loop);
-})();
-document.querySelectorAll("a, button, .gallery__item, .case").forEach((el) => {
-  el.addEventListener("mouseenter", () => cursor.classList.add("is-hover"));
-  el.addEventListener("mouseleave", () => cursor.classList.remove("is-hover"));
-});
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  let cx = 0, cy = 0, tx = 0, ty = 0, running = false;
+  const loop = () => {
+    cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) requestAnimationFrame(loop);
+    else running = false;
+  };
+  window.addEventListener("mousemove", (e) => {
+    tx = e.clientX; ty = e.clientY;
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }, { passive: true });
+  document.querySelectorAll("a, button, .gallery__item, .case").forEach((el) => {
+    el.addEventListener("mouseenter", () => cursor.classList.add("is-hover"));
+    el.addEventListener("mouseleave", () => cursor.classList.remove("is-hover"));
+  });
+} else {
+  cursor.remove();
+}
 
 /* ---------- Gallery filter ---------- */
 document.querySelectorAll(".filter").forEach((btn) => {
@@ -171,17 +183,44 @@ const goTo = (i) => {
 };
 document.getElementById("clinicPrev").addEventListener("click", () => goTo(slide - 1));
 document.getElementById("clinicNext").addEventListener("click", () => goTo(slide + 1));
-setInterval(() => goTo(slide + 1), 5000);
+let clinicVisible = false;
+new IntersectionObserver(([e]) => (clinicVisible = e.isIntersecting)).observe(track);
+setInterval(() => { if (clinicVisible && !document.hidden) goTo(slide + 1); }, 5000);
 
 /* ---------- Footer name fills in as you reach the end ---------- */
 const footerBig = document.getElementById("footerBig");
-const fillFooter = () => {
-  const left = document.documentElement.scrollHeight - innerHeight - scrollY; // px hasta el final
-  const p = Math.min(Math.max(1 - left / (innerHeight * 0.6), 0), 1);
-  footerBig.style.setProperty("--fill", `${p * 100}%`);
-};
-window.addEventListener("scroll", fillFooter, { passive: true });
-fillFooter();
+let pageEnd = 0, lastFill = -1;
+function updateFooter(y) {
+  const left = pageEnd - y; // px hasta el final
+  if (left > innerHeight) { if (lastFill !== 0) { footerBig.style.setProperty("--fill", "0%"); lastFill = 0; } return; }
+  const p = Math.round(Math.min(Math.max(1 - left / (innerHeight * 0.6), 0), 1) * 100);
+  if (p !== lastFill) { footerBig.style.setProperty("--fill", `${p}%`); lastFill = p; }
+}
+
+/* ---------- Un solo ciclo de scroll, sincronizado con el refresco de pantalla ---------- */
+let ticking = false;
+function onFrame() {
+  const y = scrollY;
+  updateHeader(y);
+  updateParallax(y);
+  updateFooter(y);
+  ticking = false;
+}
+window.addEventListener("scroll", () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(onFrame); }
+}, { passive: true });
+function measure() {
+  measureParallax();
+  pageEnd = document.documentElement.scrollHeight - innerHeight;
+  onFrame();
+}
+// Vuelve a medir cuando cambia el alto de la página (por ejemplo, al cargar imágenes diferidas)
+let measureQueued = false;
+new ResizeObserver(() => {
+  if (!measureQueued) { measureQueued = true; requestAnimationFrame(() => { measureQueued = false; measure(); }); }
+}).observe(document.body);
+window.addEventListener("resize", measure);
+measure();
 
 // El botón flotante de WhatsApp cambia a beige sobre las secciones oscuras
 const darkOnScreen = new Set();
