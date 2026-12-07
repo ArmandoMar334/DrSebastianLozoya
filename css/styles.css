@@ -157,7 +157,9 @@ em { font-style: italic; color: var(--gold); }
   display: inline-flex; align-items: center; gap: .9rem; margin-bottom: 1.4rem;
 }
 .eyebrow::before { content: ""; width: 38px; height: 1px; background: currentColor; }
-.hero__eyebrow { color: var(--sand); }
+.hero__eyebrow { color: var(--sand); flex-wrap: wrap; row-gap: .3rem; }
+.hero__ced { white-space: nowrap; }
+.hero__ced::before { content: "·"; margin-right: .9rem; }
 .hero__title {
   font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 8vw, 7rem);
   line-height: .98; letter-spacing: -.01em; margin-bottom: 1.6rem;
@@ -444,6 +446,8 @@ em { font-style: italic; color: var(--gold); }
   .cases { grid-template-columns: 1fr; }
   .hero__eyebrow { letter-spacing: .18em; font-size: .64rem; }
   .hero__eyebrow::before { width: 24px; }
+  .hero__ced { flex-basis: 100%; padding-left: calc(24px + .9rem); }
+  .hero__ced::before { content: none; }
   .service { padding: 2.2rem 1.6rem; }
   .service h3 { margin: .6rem 0 .5rem; }
   .service__more { display: none; }
