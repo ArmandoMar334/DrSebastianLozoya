@@ -19,16 +19,20 @@ document.querySelectorAll("[data-split]").forEach((el) => {
 });
 
 /* ---------- Preloader ---------- */
-window.addEventListener("load", () => {
+// Se quita cuando la página carga, o a los 3 s como máximo (si la red es lenta)
+let introDone = false;
+function endIntro() {
+  if (introDone) return;
+  introDone = true;
+  document.getElementById("preloader").classList.add("is-done");
+  document.body.classList.remove("is-loading");
   setTimeout(() => {
-    document.getElementById("preloader").classList.add("is-done");
-    document.body.classList.remove("is-loading");
-    setTimeout(() => {
-      document.querySelector(".hero__title").classList.add("is-in");
-      startRotator();
-    }, 500);
-  }, 1300);
-});
+    document.querySelector(".hero__title").classList.add("is-in");
+    startRotator();
+  }, 500);
+}
+window.addEventListener("load", () => setTimeout(endIntro, 1300));
+setTimeout(endIntro, 3000);
 
 /* ---------- Typing rotator ---------- */
 function startRotator() {
