@@ -109,7 +109,11 @@ function countUp(el) {
 }
 
 /* ---------- Parallax (posiciones guardadas: no mide la página en cada scroll) ---------- */
-const parallax = [...document.querySelectorAll("[data-parallax]")].map((el) => ({ el, speed: +el.dataset.parallax, top: 0, height: 0 }));
+// Solo en computadora: en celular el scroll va por otro hilo y la imagen se movería con saltos
+const parallaxOn = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 861px) and (prefers-reduced-motion: no-preference)");
+const parallax = parallaxOn.matches
+  ? [...document.querySelectorAll("[data-parallax]")].map((el) => ({ el, speed: +el.dataset.parallax, top: 0, height: 0 }))
+  : [];
 function measureParallax() {
   parallax.forEach((p) => {
     const box = p.el.parentElement;

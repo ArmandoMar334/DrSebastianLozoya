@@ -60,7 +60,10 @@ em { font-style: italic; color: var(--gold); }
   transition: transform .35s var(--ease), background-color .35s;
 }
 .cursor.is-hover::after { transform: scale(2); background-color: rgba(201,179,147,.2); }
-@media (hover: none) { .cursor { display: none; } }
+@media (hover: none) {
+  .cursor { display: none; }
+  .hero__bg, .quote__bg { inset: 0; will-change: auto; transform: none !important; }
+}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -455,6 +458,9 @@ em { font-style: italic; color: var(--gold); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
+  /* Sin parallax en celular: la foto queda fija dentro de su sección */
+  .hero__bg, .quote__bg { inset: 0; will-change: auto; transform: none !important; }
+
   .burger { display: block; z-index: 2; }
   .nav {
     position: fixed; inset: 0; background: var(--ink); color: var(--beige);
