@@ -10,12 +10,19 @@ document.querySelectorAll("[data-wa]").forEach((a) => {
 
 document.body.classList.add("is-loading");
 
-/* ---------- Split text into words ---------- */
+/* ---------- Split text into words (keeps <em> and other inline tags) ---------- */
 document.querySelectorAll("[data-split]").forEach((el) => {
-  const words = el.textContent.trim().split(/\s+/);
-  el.innerHTML = words
-    .map((w, i) => `<span class="word"><span style="transition-delay:${i * 0.08}s">${w}</span></span>`)
-    .join(" ");
+  let i = 0;
+  const wrap = (word, tag) => {
+    const inner = tag ? `<${tag}>${word}</${tag}>` : word;
+    return `<span class="word"><span style="transition-delay:${i++ * 0.08}s">${inner}</span></span>`;
+  };
+  const parts = [];
+  el.childNodes.forEach((node) => {
+    const tag = node.nodeType === 1 ? node.tagName.toLowerCase() : null;
+    node.textContent.split(/\s+/).filter(Boolean).forEach((w) => parts.push(wrap(w, tag)));
+  });
+  el.innerHTML = parts.join(" ");
 });
 
 /* ---------- Preloader ---------- */
@@ -86,16 +93,17 @@ const io = new IntersectionObserver((entries) => {
     io.unobserve(el);
   });
 }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" });
-document.querySelectorAll(".reveal, .quote [data-split]").forEach((el) => io.observe(el));
+document.querySelectorAll(".reveal, .quote [data-split], .about [data-split]").forEach((el) => io.observe(el));
 
 /* ---------- Counters ---------- */
 function countUp(el) {
   if (el.dataset.done) return;
   el.dataset.done = 1;
   const target = +el.dataset.count, suffix = el.dataset.suffix || "", dur = 2000, t0 = performance.now();
+  const decimals = +(el.dataset.decimals || 0);
   const step = (t) => {
     const p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(target * eased).toLocaleString("es-MX") + suffix;
+    el.textContent = (target * eased).toLocaleString("es-MX", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -175,9 +183,12 @@ const fillFooter = () => {
 window.addEventListener("scroll", fillFooter, { passive: true });
 fillFooter();
 
-// El botón flotante de WhatsApp cambia a beige sobre el pie de página oscuro
-new IntersectionObserver(([e]) => document.body.classList.toggle("on-dark", e.isIntersecting), {
-  rootMargin: "0px 0px -60px 0px",
-}).observe(document.querySelector(".footer"));
+// El botón flotante de WhatsApp cambia a beige sobre las secciones oscuras
+const darkOnScreen = new Set();
+const darkIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => (e.isIntersecting ? darkOnScreen.add(e.target) : darkOnScreen.delete(e.target)));
+  document.body.classList.toggle("on-dark", darkOnScreen.size > 0);
+}, { rootMargin: "-85% 0px 0px 0px" }); // solo cuenta la franja de abajo, donde está el botón
+document.querySelectorAll(".footer, .awards, .clinic, .quote").forEach((el) => darkIO.observe(el));
 
 document.getElementById("year").textContent = new Date().getFullYear();

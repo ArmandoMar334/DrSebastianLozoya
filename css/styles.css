@@ -211,17 +211,50 @@ em { font-style: italic; color: var(--gold); }
 .about__media.is-in .about__img::after { transform: scaleY(0); }
 .about__img img { transform: scale(1.2); transition: transform 2s var(--ease); }
 .about__media.is-in .about__img img { transform: scale(1); }
-.about__badge {
-  position: absolute; right: -2rem; bottom: 3rem; background: var(--ink); color: var(--beige);
-  padding: 1.6rem 1.8rem; display: flex; align-items: center; gap: 1rem;
+.about__text { display: flex; flex-direction: column; gap: 2rem; }
+.about__rule { width: 64px; height: 1px; background: var(--gold); }
+.about__statement {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5.4vw, 5rem);
+  line-height: 1.05; letter-spacing: -.01em; max-width: 620px;
 }
-.about__badge strong { font-family: var(--serif); font-size: 3.2rem; font-weight: 400; line-height: 1; color: var(--sand); }
-.about__badge strong span { font: inherit; letter-spacing: 0; text-transform: none; }
-.about__badge > span { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; line-height: 1.5; }
-.about__text p { color: var(--muted); margin-bottom: 1.2rem; max-width: 560px; }
-.about__list { list-style: none; margin: 2rem 0; display: grid; gap: .8rem; }
-.about__list li { padding-left: 1.8rem; position: relative; font-size: .95rem; }
-.about__list li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); font-size: .8rem; top: .15em; }
+.about__statement em { color: var(--gold); }
+
+/* ---------- Reconocimientos ---------- */
+.awards { background: var(--ink); color: var(--beige); }
+.awards .title { color: var(--beige); }
+.awards__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.award {
+  position: relative; padding: 2.4rem 2.2rem 2.2rem; border: 1px solid rgba(239,230,216,.14);
+  display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  transition: border-color .6s var(--ease), transform .6s var(--ease);
+}
+.award::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(120% 80% at 100% 0%, rgba(168,138,95,.18), transparent 60%);
+  opacity: 0; transition: opacity .6s var(--ease);
+}
+.award:hover { border-color: rgba(201,179,147,.55); transform: translateY(-6px); }
+.award:hover::before, .award--featured::before { opacity: 1; }
+.award--featured { border-color: rgba(201,179,147,.4); }
+.award__top {
+  display: flex; justify-content: space-between; font-size: .68rem; letter-spacing: .25em;
+  text-transform: uppercase; color: rgba(239,230,216,.55); padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(239,230,216,.1);
+}
+.award__top span:first-child { color: var(--sand); }
+.award__score { display: flex; align-items: baseline; gap: .8rem; margin: 2rem 0 1.4rem; }
+.award__score strong {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(3.6rem, 6vw, 5rem); line-height: .9;
+  background: linear-gradient(180deg, var(--sand), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.award__score small { font-size: .66rem; letter-spacing: .25em; text-transform: uppercase; color: rgba(239,230,216,.5); }
+.award h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.15; margin-bottom: .5rem; }
+.award p { color: rgba(239,230,216,.7); font-size: .93rem; margin-bottom: 2rem; }
+.award__org {
+  margin-top: auto; padding-top: 1.2rem; border-top: 1px solid rgba(239,230,216,.1);
+  font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(239,230,216,.45); line-height: 1.6;
+}
 .signature { font-family: var(--serif); font-style: italic; font-size: 2.4rem; color: var(--gold); }
 
 /* ---------- Services ---------- */
@@ -430,7 +463,7 @@ em { font-style: italic; color: var(--gold); }
   .nav .btn { font-family: var(--sans); background: var(--beige) !important; color: var(--ink) !important; }
   .header.menu-open { color: var(--beige); background: transparent; }
   .about { grid-template-columns: 1fr; }
-  .about__badge { right: 1rem; }
+  .awards__grid { grid-template-columns: 1fr; max-width: 520px; }
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
 }
 @media (max-width: 560px) {
@@ -452,8 +485,7 @@ em { font-style: italic; color: var(--gold); }
   .service h3 { margin: .6rem 0 .5rem; }
   .service__more { display: none; }
   .social-pill { padding: .55rem 1rem; font-size: .66rem; }
-  .about__badge { padding: 1.1rem 1.3rem; bottom: 1.5rem; }
-  .about__badge strong { font-size: 2.4rem; }
+  .award { padding: 2rem 1.6rem 1.8rem; }
   .footer__grid { grid-template-columns: 1fr; gap: 2.2rem; }
   .footer__bottom { padding-right: 0; padding-bottom: 4.5rem; }
 }
