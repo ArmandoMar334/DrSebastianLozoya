@@ -1,5 +1,5 @@
 // Número de WhatsApp del consultorio: formato internacional, sin + ni espacios. Es el único lugar donde se cambia.
-const WHATSAPP = "520000000000";
+const WHATSAPP = "526144758494";
 
 const WA_MSG = "Hola Dr. Lozoya, me gustaría agendar una valoración.";
 
@@ -118,19 +118,9 @@ window.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; })
   cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
   requestAnimationFrame(loop);
 })();
-document.querySelectorAll("a, button, .gallery__item, .ba").forEach((el) => {
+document.querySelectorAll("a, button, .gallery__item, .case").forEach((el) => {
   el.addEventListener("mouseenter", () => cursor.classList.add("is-hover"));
   el.addEventListener("mouseleave", () => cursor.classList.remove("is-hover"));
-});
-
-/* ---------- Before / After ---------- */
-const baRange = document.getElementById("baRange");
-const baBefore = document.getElementById("baBefore");
-const baHandle = document.getElementById("baHandle");
-baRange.addEventListener("input", () => {
-  const v = baRange.value;
-  baBefore.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
-  baHandle.style.left = `${v}%`;
 });
 
 /* ---------- Gallery filter ---------- */
@@ -148,7 +138,7 @@ document.querySelectorAll(".filter").forEach((btn) => {
 /* ---------- Lightbox ---------- */
 const lightbox = document.getElementById("lightbox");
 const lbImg = lightbox.querySelector("img");
-document.querySelectorAll(".gallery__item").forEach((item) => {
+document.querySelectorAll(".gallery__item, .case").forEach((item) => {
   item.addEventListener("click", () => {
     lbImg.src = item.querySelector("img").src.replace(/w=\d+/, "w=2000");
     lightbox.classList.add("is-open");

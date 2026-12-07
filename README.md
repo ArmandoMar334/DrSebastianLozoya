@@ -8,9 +8,8 @@ python3 -m http.server 5173
 
 ## Pendiente antes de publicar (datos de demo)
 
-- **Fotos:** son de Unsplash. Reemplazar por fotos reales del doctor, la clínica y sus casos (guardarlas en `img/` y cambiar los `src` en `index.html`).
-- **Redes sociales:** cambiar los enlaces `https://instagram.com/`, `facebook.com/` y `tiktok.com/` por los perfiles reales.
-- **WhatsApp:** cambiar `WHATSAPP` en `js/main.js` (todos los botones usan ese número).
+- **Fotos:** el logo y los 2 casos reales ya están en `img/`. El resto son de Unsplash: reemplazar por fotos reales del doctor, la clínica y más casos (guardarlas en `img/` y cambiar los `src` en `index.html`).
+- **Redes sociales:** Instagram listo (@dr.sebastianlozoya). Opiniones: enlace a Doctoralia listo. Cambiar `facebook.com/` y `tiktok.com/` por los perfiles reales.
+- **WhatsApp:** listo (+52 614 475 8494). Para cambiarlo, editar `WHATSAPP` en `js/main.js`.
 - **Contacto:** dirección, teléfono, correo, horario y cédula profesional.
 - **Mapa:** cambiar `q=Ciudad+de+Mexico` en el iframe por la dirección real.
-- **Antes / después:** usar un par real de fotos del mismo caso.

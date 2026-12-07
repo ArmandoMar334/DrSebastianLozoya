@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Sebastián Lozoya · Odontología Estética</title>
-  <meta name="description" content="Dr. Sebastián Lozoya, cirujano dentista. Odontología estética, implantes, ortodoncia invisible y blanqueamiento. Agenda tu cita." />
+  <title>Dr. Sebastián Lozoya · Ortodoncista</title>
+  <meta name="description" content="Dr. Sebastián Lozoya, ortodoncista. Brackets estéticos, ortodoncia invisible y cambios faciales con ortodoncia. Agenda tu valoración." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
   <!-- Preloader -->
   <div class="preloader" id="preloader">
     <div class="preloader__inner">
-      <span class="preloader__mark">SL</span>
+      <img class="preloader__logo" src="img/logo.png" alt="" />
       <span class="preloader__line"></span>
     </div>
   </div>
@@ -34,14 +34,14 @@
   <!-- Header -->
   <header class="header" id="header">
     <a href="#inicio" class="logo">
-      <span class="logo__mark">SL</span>
-      <span class="logo__text">Dr. Sebastián Lozoya<small>Odontología Estética</small></span>
+      <img class="logo__img" src="img/logo.png" alt="Dr. Sebastián Lozoya · Ortodoncista" width="549" height="123" />
     </a>
     <nav class="nav" id="nav">
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#servicios">Servicios</a>
       <a href="#trabajos">Trabajos</a>
       <a href="#clinica">Clínica</a>
+      <a href="#opiniones">Opiniones</a>
       <a href="#" data-wa target="_blank" rel="noopener" class="btn btn--small">Agendar cita</a>
     </nav>
     <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span></button>
@@ -54,12 +54,12 @@
     </div>
     <div class="hero__overlay"></div>
     <div class="hero__content">
-      <p class="eyebrow hero__eyebrow">Cirujano Dentista · Ced. Prof. 0000000</p>
+      <p class="eyebrow hero__eyebrow">Ortodoncista · Ced. Prof. 0000000</p>
       <h1 class="hero__title split" data-split>
         El arte de crear sonrisas
       </h1>
       <p class="hero__rotator">
-        Especialista en <span class="rotator" id="rotator" data-words='["diseño de sonrisa","implantes dentales","ortodoncia invisible","carillas de porcelana","blanqueamiento"]'></span><span class="caret">|</span>
+        Especialista en <span class="rotator" id="rotator" data-words='["brackets estéticos","ortodoncia invisible","cambios faciales","alineación dental","diseño de sonrisa"]'></span><span class="caret">|</span>
       </p>
       <div class="hero__actions">
         <a href="#" data-wa class="btn btn--wa" target="_blank" rel="noopener">
@@ -70,7 +70,7 @@
       <div class="quick">
         <span class="quick__label">Sígueme</span>
         <a href="#" data-wa target="_blank" rel="noopener" class="quick__btn" aria-label="WhatsApp"><svg class="icon"><use href="#i-wa" /></svg></a>
-        <a href="https://instagram.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="Instagram"><svg class="icon"><use href="#i-ig" /></svg></a>
+        <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="quick__btn" aria-label="Instagram"><svg class="icon"><use href="#i-ig" /></svg></a>
         <a href="https://facebook.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="Facebook"><svg class="icon"><use href="#i-fb" /></svg></a>
         <a href="https://tiktok.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="TikTok"><svg class="icon"><use href="#i-tt" /></svg></a>
       </div>
@@ -96,7 +96,7 @@
       <p class="reveal">Mi filosofía es simple: tratamientos honestos, resultados naturales y una experiencia sin dolor ni prisas.</p>
       <ul class="about__list reveal">
         <li>Egresado de la Facultad de Odontología</li>
-        <li>Especialidad en Rehabilitación Oral</li>
+        <li>Especialidad en Ortodoncia</li>
         <li>Certificado en Diseño Digital de Sonrisa</li>
         <li>Miembro del Colegio de Cirujanos Dentistas</li>
       </ul>
@@ -167,20 +167,33 @@
       <h2 class="title reveal">Casos que <em>hablan por sí solos</em></h2>
     </div>
 
-    <!-- Before / After -->
-    <div class="ba reveal" id="ba">
-      <div class="ba__img ba__after">
-        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1600&q=80" alt="Después" />
-        <span class="ba__label ba__label--r">Después</span>
-      </div>
-      <div class="ba__img ba__before" id="baBefore">
-        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1600&q=80" alt="Antes" />
-        <span class="ba__label">Antes</span>
-      </div>
-      <div class="ba__handle" id="baHandle"><span>⟷</span></div>
-      <input type="range" min="0" max="100" value="50" class="ba__range" id="baRange" aria-label="Comparar antes y después" />
+    <!-- Casos reales -->
+    <div class="cases">
+      <figure class="case reveal">
+        <div class="case__img">
+          <img src="img/caso-avance-mandibular.jpg" alt="Antes y después: avance mandibular realizado con brackets estéticos" loading="lazy" />
+          <span class="case__zoom">Ver caso</span>
+        </div>
+        <figcaption>
+          <span class="case__tag">Caso real · Brackets estéticos</span>
+          <h3>Avance mandibular</h3>
+          <p>Mejora del perfil facial lograda con ortodoncia y brackets estéticos.</p>
+        </figcaption>
+      </figure>
+      <figure class="case reveal">
+        <div class="case__img">
+          <img src="img/caso-cambio-facial.jpg" alt="Antes y después: cambio facial con brackets estéticos en 6 meses" loading="lazy" />
+          <span class="case__zoom">Ver caso</span>
+        </div>
+        <figcaption>
+          <span class="case__tag">Caso real · 6 meses</span>
+          <h3>Cambio facial</h3>
+          <p>Cambio del perfil visible a los seis meses de tratamiento con brackets estéticos.</p>
+        </figcaption>
+      </figure>
     </div>
 
+    <p class="eyebrow work__more reveal">Más de mi trabajo</p>
     <div class="filters reveal">
       <button class="filter is-active" data-filter="all">Todos</button>
       <button class="filter" data-filter="estetica">Estética</button>
@@ -239,6 +252,17 @@
     </div>
   </section>
 
+  <!-- Opiniones -->
+  <section class="reviews section" id="opiniones">
+    <div class="reviews__inner">
+      <span class="reviews__quote reveal" aria-hidden="true">“</span>
+      <p class="eyebrow reveal">Opiniones</p>
+      <h2 class="title reveal">Lo que dicen <em>mis pacientes</em></h2>
+      <p class="reviews__text reveal">Conoce las experiencias de quienes ya transformaron su sonrisa: sus opiniones están publicadas en Doctoralia.</p>
+      <a href="https://www.doctoralia.com.mx/perfil/sebastian-lozoya" target="_blank" rel="noopener" class="btn reveal">Ver opiniones en Doctoralia <span class="btn__arrow">↗</span></a>
+    </div>
+  </section>
+
   <!-- Instagram -->
   <section class="insta section" id="redes">
     <div class="section__head section__head--row">
@@ -247,18 +271,18 @@
         <h2 class="title reveal">@dr.sebastianlozoya</h2>
       </div>
       <div class="insta__links reveal">
-        <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+        <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="social-pill">Instagram</a>
         <a href="https://facebook.com/" target="_blank" rel="noopener" class="social-pill">Facebook</a>
         <a href="https://tiktok.com/" target="_blank" rel="noopener" class="social-pill">TikTok</a>
       </div>
     </div>
     <div class="insta__grid">
-      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=70" alt="" /></a>
-      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=70" alt="" /></a>
-      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=70" alt="" /></a>
-      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=600&q=70" alt="" /></a>
-      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=70" alt="" /></a>
-      <a href="https://instagram.com/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1612349316228-5942a9b489c2?w=600&q=70" alt="" /></a>
+      <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=70" alt="" /></a>
+      <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=70" alt="" /></a>
+      <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=70" alt="" /></a>
+      <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=600&q=70" alt="" /></a>
+      <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=70" alt="" /></a>
+      <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="insta__item reveal"><img src="https://images.unsplash.com/photo-1612349316228-5942a9b489c2?w=600&q=70" alt="" /></a>
     </div>
   </section>
 
@@ -276,10 +300,9 @@
     <div class="footer__grid">
       <div class="footer__brand reveal">
         <a href="#inicio" class="logo">
-          <span class="logo__mark">SL</span>
-          <span class="logo__text">Dr. Sebastián Lozoya<small>Odontología Estética</small></span>
+          <img class="logo__img" src="img/logo.png" alt="Dr. Sebastián Lozoya · Ortodoncista" width="549" height="123" />
         </a>
-        <p>Odontología estética y rehabilitación oral con tecnología digital y un trato cercano.</p>
+        <p>Ortodoncia con brackets estéticos, tecnología digital y un trato cercano.</p>
       </div>
       <div class="footer__col reveal">
         <h4>Navegación</h4>
@@ -287,6 +310,7 @@
         <a href="#servicios">Servicios</a>
         <a href="#trabajos">Trabajos</a>
         <a href="#clinica">Clínica</a>
+        <a href="#opiniones">Opiniones</a>
       </div>
       <div class="footer__col reveal">
         <h4>Visítanos</h4>
@@ -297,7 +321,7 @@
         <h4>Sígueme</h4>
         <div class="footer__social">
           <a href="#" data-wa target="_blank" rel="noopener" class="quick__btn" aria-label="WhatsApp"><svg class="icon"><use href="#i-wa" /></svg></a>
-          <a href="https://instagram.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="Instagram"><svg class="icon"><use href="#i-ig" /></svg></a>
+          <a href="https://www.instagram.com/dr.sebastianlozoya/" target="_blank" rel="noopener" class="quick__btn" aria-label="Instagram"><svg class="icon"><use href="#i-ig" /></svg></a>
           <a href="https://facebook.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="Facebook"><svg class="icon"><use href="#i-fb" /></svg></a>
           <a href="https://tiktok.com/" target="_blank" rel="noopener" class="quick__btn" aria-label="TikTok"><svg class="icon"><use href="#i-tt" /></svg></a>
         </div>
