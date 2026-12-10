@@ -235,3 +235,16 @@ const darkIO = new IntersectionObserver((entries) => {
 document.querySelectorAll(".footer, .awards, .clinic, .quote").forEach((el) => darkIO.observe(el));
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- Video de portada ---------- */
+(() => {
+  const v = document.querySelector(".hero__video");
+  if (!v) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const tryPlay = () => { if (!reduce.matches) v.play().catch(() => {}); };
+  if (reduce.matches) { v.removeAttribute("autoplay"); v.pause(); }
+  // Pausa el video cuando la portada no está en pantalla (ahorra batería y mantiene fluido el scroll)
+  new IntersectionObserver(([e]) => (e.isIntersecting ? tryPlay() : v.pause())).observe(v);
+  // Algunos celulares (modo ahorro de energía) bloquean el autoplay: se intenta de nuevo al primer toque
+  window.addEventListener("touchstart", tryPlay, { once: true, passive: true });
+})();
