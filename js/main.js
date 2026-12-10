@@ -175,22 +175,6 @@ document.querySelectorAll(".gallery__item, .case").forEach((item) => {
 lightbox.addEventListener("click", () => lightbox.classList.remove("is-open"));
 document.addEventListener("keydown", (e) => e.key === "Escape" && lightbox.classList.remove("is-open"));
 
-/* ---------- Clinic slider ---------- */
-const track = document.querySelector(".clinic__track");
-const slides = track.children.length;
-const count = document.getElementById("clinicCount");
-let slide = 0;
-const goTo = (i) => {
-  slide = (i + slides) % slides;
-  track.style.transform = `translateX(-${slide * 100}%)`;
-  count.textContent = `${String(slide + 1).padStart(2, "0")} / ${String(slides).padStart(2, "0")}`;
-};
-document.getElementById("clinicPrev").addEventListener("click", () => goTo(slide - 1));
-document.getElementById("clinicNext").addEventListener("click", () => goTo(slide + 1));
-let clinicVisible = false;
-new IntersectionObserver(([e]) => (clinicVisible = e.isIntersecting)).observe(track);
-setInterval(() => { if (clinicVisible && !document.hidden) goTo(slide + 1); }, 5000);
-
 /* ---------- Footer name fills in as you reach the end ---------- */
 const footerBig = document.getElementById("footerBig");
 let pageEnd = 0, lastFill = -1;
@@ -232,7 +216,7 @@ const darkIO = new IntersectionObserver((entries) => {
   entries.forEach((e) => (e.isIntersecting ? darkOnScreen.add(e.target) : darkOnScreen.delete(e.target)));
   document.body.classList.toggle("on-dark", darkOnScreen.size > 0);
 }, { rootMargin: "-85% 0px 0px 0px" }); // solo cuenta la franja de abajo, donde está el botón
-document.querySelectorAll(".footer, .awards, .clinic, .quote").forEach((el) => darkIO.observe(el));
+document.querySelectorAll(".footer, .awards, .quote").forEach((el) => darkIO.observe(el));
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
